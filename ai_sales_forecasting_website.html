@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI-powered sales forecasting dashboard prototype using synthetic 2026 sales data.">
+<title>SalesPilot | AI Sales Forecasting</title>
+<style>
+:root{--navy:#101a35;--navy2:#17264a;--blue:#5278f5;--cyan:#32c6d5;--ink:#172033;--muted:#748097;--bg:#f4f6fb;--line:#e8ecf4;--white:#fff;--green:#159b73;--orange:#e69a42;--purple:#9272e8;--shadow:0 14px 40px rgba(23,36,68,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--blue)}
+.topbar{height:76px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:850;letter-spacing:-.6px;color:var(--navy)}.brand-mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 7px 15px #5278f544}
+.navlinks{display:flex;align-items:center;gap:28px}.navlinks a{font-size:13px;color:#59657a;text-decoration:none;font-weight:650}.navlinks a:hover{color:var(--blue)}.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:10px;padding:11px 17px;font-size:13px;font-weight:750;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--blue);color:white;box-shadow:0 7px 18px #5278f533}.btn-light{background:#eef2ff;color:#3d5fd1}.btn-outline{background:white;border:1px solid var(--line);color:var(--ink)}
+.hero{background:radial-gradient(circle at 82% 28%,#3456a9 0,transparent 32%),linear-gradient(120deg,#101a35,#182b56 72%,#183e63);color:white;padding:82px 7% 88px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff17;border-radius:50%;right:4%;top:5%;box-shadow:0 0 0 48px #ffffff08,0 0 0 96px #ffffff05}
+.hero-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;position:relative;z-index:1}.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.04;letter-spacing:-2.6px;margin:17px 0 20px;max-width:650px}.hero h1 span{color:#72d9e1}.hero p{color:#c4cde0;line-height:1.8;max-width:560px;font-size:16px}.hero-buttons{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.hero .btn{padding:14px 20px}.hero .btn-outline{background:#ffffff12;border-color:#ffffff35;color:white}.hero-note{font-size:11px;color:#aebbd4;margin-top:20px}
+.preview{background:#fff;border:1px solid #ffffff44;border-radius:19px;padding:19px;box-shadow:0 28px 70px #050e2480;transform:rotate(1.2deg)}.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:var(--ink);font-size:12px;font-weight:800}.live{color:var(--green);font-size:10px;background:#eaf8f2;padding:6px 9px;border-radius:20px}.preview-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.preview-kpi{background:#f6f8fc;border-radius:10px;padding:12px}.preview-kpi small{display:block;color:#8490a5;font-size:9px}.preview-kpi strong{display:block;font-size:17px;margin-top:7px;color:#17213a}.preview-chart{height:150px;margin-top:17px;background:linear-gradient(#f7f9fd,#fff);border-radius:11px;padding:8px}.preview-chart svg{width:100%;height:100%}
+.section{max-width:1160px;margin:auto;padding:76px 24px}.section-title{text-align:center;max-width:670px;margin:0 auto 38px}.section-title h2{font-size:34px;letter-spacing:-1.2px;margin:10px 0}.section-title p{color:var(--muted);line-height:1.7}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:0 6px 22px #1a2a4a06}.feature-icon{width:43px;height:43px;border-radius:13px;background:#edf1ff;display:grid;place-items:center;font-size:20px}.feature h3{font-size:16px;margin:18px 0 8px}.feature p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+.callout{max-width:1110px;margin:0 auto 75px;border-radius:20px;padding:35px 42px;background:linear-gradient(110deg,#18274c,#24477e);color:white;display:flex;align-items:center;justify-content:space-between;gap:25px}.callout h2{margin:0 0 8px;font-size:25px}.callout p{margin:0;color:#c4d0e5;font-size:13px}
+footer{padding:26px 6%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#8993a6;font-size:11px;background:#fff}
+.auth-wrap{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:45px 20px;background:radial-gradient(circle at 15% 15%,#e5ebff,transparent 30%),var(--bg)}.auth-card{width:min(100%,460px);background:white;border:1px solid var(--line);border-radius:19px;padding:34px;box-shadow:var(--shadow)}.auth-card h1{font-size:27px;letter-spacing:-.8px;margin:8px 0}.auth-card>p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:25px}.field{margin:15px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:7px}.field input{width:100%;padding:12px 13px;border:1px solid #dfe4ee;border-radius:9px;outline:none;background:#fbfcff}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5278f51c}.auth-card .btn{width:100%;padding:13px;margin-top:8px}.form-message{font-size:12px;margin-top:13px;line-height:1.5}.auth-switch{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}.text-button{background:none;border:0;color:var(--blue);font-weight:800}.fineprint{font-size:10px;color:#929bad;line-height:1.5;margin-top:17px}
+.app{min-height:calc(100vh - 76px);display:grid;grid-template-columns:230px 1fr}.sidebar{background:var(--navy);color:white;padding:27px 17px}.side-label{font-size:9px;letter-spacing:1.5px;color:#7f8ba9;font-weight:800;margin:20px 12px 10px}.side-link{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:0;background:transparent;color:#b8c3d8;text-align:left;border-radius:9px;font-size:12px;font-weight:650;margin:3px 0}.side-link.active,.side-link:hover{background:#26365d;color:white}.side-link span:first-child{font-size:16px;width:18px}.side-foot{margin-top:45px;padding:13px;border:1px solid #344365;border-radius:11px;color:#aab6cf;font-size:10px;line-height:1.6}
+.main{padding:30px clamp(18px,3vw,42px);min-width:0}.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:24px}.dash-head h1{font-size:26px;letter-spacing:-.8px;margin:4px 0}.dash-head p{font-size:12px;color:var(--muted);margin:0}.dash-controls{display:flex;gap:9px;flex-wrap:wrap}.dash-controls select,.dash-controls input{border:1px solid var(--line);background:white;padding:10px 12px;border-radius:9px;font-size:11px;color:#47536a}
+.notice{background:#fff8e9;border:1px solid #f4e2b9;color:#8a6728;padding:10px 13px;border-radius:9px;font-size:10px;line-height:1.5;margin-bottom:18px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.kpi{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 5px 17px #1a2a4a05}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;font-weight:700}.kpi-icon{width:28px;height:28px;border-radius:8px;background:#eef2ff;display:grid;place-items:center}.kpi strong{display:block;font-size:24px;letter-spacing:-.7px;margin:12px 0 4px}.kpi small{font-size:10px;color:var(--muted)}
+.chart-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:15px;margin-bottom:15px}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0;box-shadow:0 5px 17px #1a2a4a05}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}.panel-head h3{font-size:13px;margin:0 0 5px}.panel-head p{font-size:10px;color:var(--muted);margin:0}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:9px;color:#6d7890}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.chart{width:100%;height:245px;display:block}.bar-chart{height:245px;width:100%;display:block}
+.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;color:#8791a4;font-weight:700;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #f0f2f7;font-weight:650}tr:last-child td{border:0}.brand-cell{display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.pill{background:#eaf8f2;color:#138360;padding:5px 8px;border-radius:20px;font-size:9px}
+.forecast-box{background:#f7f8ff;border-radius:10px;padding:13px;margin-top:8px}.forecast-box strong{font-size:19px}.forecast-box p{font-size:10px;color:var(--muted);line-height:1.5;margin:5px 0 0}
+.empty-state{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.preview{max-width:590px}.app{grid-template-columns:185px 1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}.chart-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.topbar{height:65px;padding:0 17px}.navlinks{display:none}.hero{padding:58px 22px}.hero h1{letter-spacing:-1.6px}.section{padding:55px 18px}.feature-grid{grid-template-columns:1fr}.callout{margin:0 16px 50px;padding:27px;display:block}.callout .btn{margin-top:20px}.app{display:block}.sidebar{display:flex;overflow:auto;padding:9px;gap:5px}.side-label,.side-foot{display:none}.side-link{white-space:nowrap;width:auto;margin:0;padding:10px}.main{padding:22px 13px}.dash-head{display:block}.dash-controls{margin-top:15px}.kpi-grid{gap:9px}.kpi{padding:13px}.kpi strong{font-size:20px}.lower-grid{grid-template-columns:1fr}.auth-card{padding:25px}footer{display:block;line-height:1.8}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home');return false" style="text-decoration:none"><span class="brand-mark">S</span>SalesPilot</a>
+  <nav class="navlinks"><a href="#" onclick="showPage('home');return false">Home</a><a href="#features" onclick="showPage('home')">Features</a><a href="#" onclick="showPage('dashboard');return false">Dashboard</a></nav>
+  <div class="nav-actions"><button class="btn btn-light" onclick="showPage('signup')">Sign up</button><button class="btn btn-primary" onclick="showPage('dashboard')">Open dashboard</button></div>
+</header>
+
+<main id="homePage">
+<section class="hero"><div class="hero-inner">
+ <div><div class="eyebrow" style="color:#7ce0e6">SMARTER SALES DECISIONS</div><h1>Turn sales data into your <span>next move.</span></h1><p>Explore sales performance, compare brands and understand the forecasting workflow in one clear, AI-powered dashboard experience.</p>
+ <div class="hero-buttons"><button class="btn btn-primary" onclick="showPage('dashboard')">Explore dashboard →</button><button class="btn btn-outline" onclick="showPage('signup')">Create an account</button></div>
+ <div class="hero-note">Prototype experience · Synthetic 2026 sales data · No external account required</div></div>
+ <div class="preview"><div class="preview-head"><span>Sales overview <span style="color:#8a94a8;font-weight:500">/ 2026</span></span><span class="live">● SAMPLE DATA</span></div>
+ <div class="preview-kpis"><div class="preview-kpi"><small>Total sales</small><strong>£29.82m</strong></div><div class="preview-kpi"><small>Brands</small><strong>03</strong></div><div class="preview-kpi"><small>Period</small><strong>12 mo.</strong></div></div>
+ <div class="preview-chart"><svg viewBox="0 0 500 145" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5278f5" stop-opacity=".25"/><stop offset="1" stop-color="#5278f5" stop-opacity="0"/></linearGradient></defs><path d="M0 115 L45 121 L90 103 L135 91 L180 80 L225 67 L270 56 L315 65 L360 46 L405 31 L450 17 L500 3 L500 145 L0 145Z" fill="url(#area)"/><path d="M0 115 L45 121 L90 103 L135 91 L180 80 L225 67 L270 56 L315 65 L360 46 L405 31 L450 17 L500 3" fill="none" stroke="#5278f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 130 L45 133 L90 124 L135 116 L180 108 L225 98 L270 91 L315 97 L360 84 L405 72 L450 55 L500 43" fill="none" stroke="#31bdc9" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+ <div style="display:flex;gap:15px;font-size:9px;color:#78849a;margin-top:10px"><span>● Apple</span><span style="color:#31bdc9">● Samsung</span><span style="color:#9a7be8">● Sony</span></div></div>
+</div></section>
+<section class="section" id="features"><div class="section-title"><div class="eyebrow">BUILT FOR CLARITY</div><h2>Everything you need to read the numbers</h2><p>A simple interface for exploring historical performance and understanding what a forecasting workflow can provide.</p></div>
+<div class="feature-grid">
+ <article class="feature"><div class="feature-icon">◫</div><h3>Performance at a glance</h3><p>Review total revenue, monthly trends and brand-level performance through clear KPI cards and charts.</p></article>
+ <article class="feature"><div class="feature-icon">⌁</div><h3>Compare your brands</h3><p>Explore Apple, Samsung and Sony sample sales, with filters that update the dashboard views.</p></article>
+ <article class="feature"><div class="feature-icon">✧</div><h3>Forecasting workflow</h3><p>See how historical data can be prepared, evaluated and used to generate future estimates with uncertainty.</p></article>
+</div></section>
+<section class="callout"><div><h2>Ready to explore the dashboard?</h2><p>Open the interactive prototype and explore the supplied sample sales figures.</p></div><button class="btn btn-primary" onclick="showPage('dashboard')">Launch dashboard →</button></section>
+</main>
+
+<section id="signupPage" class="hidden">
+ <div class="auth-wrap"><form class="auth-card" id="signupForm"><div class="eyebrow">GET STARTED</div><h1>Create your account</h1><p>Set up a demo profile to explore the SalesPilot dashboard experience.</p>
+ <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" placeholder="Your name" required minlength="2"></div>
+ <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+ <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" required></div>
+ <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter your password" minlength="8" required></div>
+ <button class="btn btn-primary" type="submit">Create demo account</button><div id="signupMessage" class="form-message" aria-live="polite"></div>
+ <div class="auth-switch">Already exploring? <button type="button" class="text-button" onclick="showPage('dashboard')">Go to dashboard</button></div>
+ <div class="fineprint">Demo only: this form validates entries in your browser. It does not transmit or securely store passwords, create a real account, or connect to a server.</div>
+ </form></div>
+</section>
+
+<section id="dashboardPage" class="hidden">
+<div class="app">
+ <aside class="sidebar">
+  <div class="side-label">WORKSPACE</div>
+  <button class="side-link active" onclick="showDashTab('overview',this)"><span>▦</span> Overview</button>
+  <button class="side-link" onclick="showDashTab('brands',this)"><span>◉</span> Brand analysis</button>
+  <button class="side-link" onclick="showDashTab('forecast',this)"><span>⌁</span> Forecasting</button>
+  <div class="side-label">ACCOUNT</div><button class="side-link" onclick="showPage('home')"><span>⌂</span> Back to home</button>
+  <div class="side-foot">SALES PILOT DEMO<br>Sample figures are synthetic and are not actual company-reported sales.</div>
+ </aside>
+ <div class="main">
+  <div class="dash-head"><div><div class="eyebrow">SALES INTELLIGENCE</div><h1 id="dashTitle">Dashboard overview</h1><p>Monitor sample sales performance across the 2026 reporting year.</p></div>
+   <div class="dash-controls"><select id="brandFilter" aria-label="Filter by brand"><option value="all">All brands</option><option>Apple</option><option>Samsung</option><option>Sony</option></select><select id="periodFilter" aria-label="Select reporting period"><option value="all">Full year 2026</option><option value="first">Jan – Jun 2026</option><option value="second">Jul – Dec 2026</option></select><button class="btn btn-primary" onclick="exportCSV()">↓ Export CSV</button></div>
+  </div>
+  <div class="notice"><strong>DEMO DATA NOTICE</strong> — All sales values are synthetic examples. Currency is GBP, shown in thousands (£000s). The report's monthly table is the calculation source for the totals displayed here.</div>
+  <div id="overviewTab">
+   <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-top">Total revenue <span class="kpi-icon">£</span></div><strong id="totalKpi">£29.82m</strong><small>Selected brands and period</small></div>
+    <div class="kpi"><div class="kpi-top">Top performing brand <span class="kpi-icon">★</span></div><strong id="topKpi">Apple</strong><small id="topSub">£12.35m annual sample sales</small></div>
+    <div class="kpi"><div class="kpi-top">Reporting months <span class="kpi-icon">▦</span></div><strong id="monthsKpi">12</strong><small>Monthly observations</small></div>
+    <div class="kpi"><div class="kpi-top">Brands included <span class="kpi-icon">◎</span></div><strong id="brandsKpi">3</strong><small>Illustrative brand categories</small></div>
+   </div>
+   <div class="chart-grid">
+    <div class="panel"><div class="panel-head"><div><h3>Monthly sales trend</h3><p>Revenue by month · £000s</p></div><span class="pill">2026 SAMPLE</span></div><canvas id="lineChart" class="chart" aria-label="Monthly sales trend chart"></canvas><div class="legend" id="lineLegend"></div></div>
+    <div class="panel"><div class="panel-head"><div><h3>Annual brand comparison</h3><p>Total revenue · £000s</p></div></div><canvas id="barChart" class="bar-chart" aria-label="Brand comparison chart"></canvas></div>
+   </div>
+   <div class="lower-grid">
+    <div class="panel"><div class="panel-head"><div><h3>Brand performance</h3><p>Revenue summary for the selected period</p></div></div><div class="table-wrap"><table><thead><tr><th>Brand</th><th>Revenue</th><th>Share</th></tr></thead><tbody id="brandTable"></tbody></table></div></div>
+    <div class="panel"><div class="panel-head"><div><h3>Forecasting outlook</h3><p>Prototype guidance</p></div></div><div class="forecast-box"><div class="eyebrow">MODEL STATUS</div><strong>Evaluation required</strong><p>The supplied report contains one synthetic year only. A reliable seasonal forecast cannot be validated from this sample. Collect 24–36 months of permissioned data and test baselines using chronological hold-out and rolling-origin validation.</p></div><div style="font-size:10px;color:#7b879c;margin-top:13px">Recommended metrics: MAE · RMSE · MASE</div></div>
+   </div>
+  </div>
+  <div id="brandsTab" class="hidden"><div class="panel"><div class="panel-head"><div><h3>Brand analysis</h3><p>Compare each brand's month-by-month performance.</p></div></div><div class="table-wrap"><table><thead><tr><th>Brand</th><th>Annual revenue (£000s)</th><th>Highest month</th><th>Highest sales (£000s)</th></tr></thead><tbody id="brandDetailTable"></tbody></table></div></div></div>
+  <div id="forecastTab" class="hidden"><div class="panel"><div class="eyebrow">FORECAST DESIGN</div><h2 style="font-size:22px;margin:9px 0">A responsible forecasting workflow</h2><p class="muted" style="font-size:12px;line-height:1.8">This project report specifies a forecasting workflow, but it does not claim a trained, validated forecast model. The following steps describe the recommended next implementation stage.</p><ol style="font-size:12px;line-height:2.2;color:#4c5870"><li>Import and validate historical sales data.</li><li>Aggregate revenue by month and brand.</li><li>Inspect trend, seasonality and irregular variation.</li><li>Split observations chronologically into training and test windows.</li><li>Fit seasonal-naive and moving-average baselines.</li><li>Compare candidate models using MAE, RMSE and MASE.</li><li>Use rolling-origin validation when sufficient history is available.</li><li>Display forecasts with prediction intervals and clear uncertainty labels.</li></ol><div class="notice">A forecast is an estimate conditional on the data and modelling assumptions, not a guaranteed outcome.</div></div></div>
+ </div>
+</div>
+</section>
+<footer><span>© 2026 SalesPilot · Academic prototype</span><span>Built from the AI Sales Forecasting Dashboard project report · Synthetic data only</span></footer>
+<script>
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const sales={Apple:[820,790,860,900,940,980,1020,990,1080,1160,1320,1490],Samsung:[760,740,800,830,870,910,950,920,990,1050,1180,1310],Sony:[410,395,420,450,470,495,520,505,540,580,650,720]};
+const colors={Apple:'#5278f5',Samsung:'#32bdc9',Sony:'#9879e8'};
+let activeTab='overview';
+function showPage(page){
+ document.getElementById('homePage').classList.toggle('hidden',page!=='home');
+ document.getElementById('signupPage').classList.toggle('hidden',page!=='signup');
+ document.getElementById('dashboardPage').classList.toggle('hidden',page!=='dashboard');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(page==='dashboard') renderDashboard();
+}
+function money(v){return '£'+(v/1000).toFixed(2)+'m'}
+function selectedData(){
+ const brand=document.getElementById('brandFilter').value,period=document.getElementById('periodFilter').value;
+ const start=period==='second'?6:0,end=period==='first'?6:12;
+ const names=brand==='all'?Object.keys(sales):[brand];
+ const vals={};names.forEach(n=>vals[n]=sales[n].slice(start,end));
+ return {names,vals,start,end,months:months.slice(start,end)};
+}
+function renderDashboard(){
+ const d=selectedData(), totals={};d.names.forEach(n=>totals[n]=d.vals[n].reduce((a,b)=>a+b,0));
+ const total=Object.values(totals).reduce((a,b)=>a+b,0);
+ document.getElementById('totalKpi').textContent=money(total);
+ const top=Object.keys(totals).sort((a,b)=>totals[b]-totals[a])[0];
+ document.getElementById('topKpi').textContent=top||'—';
+ document.getElementById('topSub').textContent=top?money(totals[top])+' selected-period sales':'No data';
+ document.getElementById('monthsKpi').textContent=d.end-d.start;
+ document.getElementById('brandsKpi').textContent=d.names.length;
+ document.getElementById('brandTable').innerHTML=d.names.map(n=>`<tr><td><span class="brand-cell"><i class="dot" style="background:${colors[n]}"></i>${n}</span></td><td>${totals[n].toLocaleString('en-GB')}</td><td>${total?(totals[n]/total*100).toFixed(1):0}%</td></tr>`).join('');
+ document.getElementById('lineLegend').innerHTML=d.names.map(n=>`<span><i style="background:${colors[n]}"></i>${n}</span>`).join('');
+ drawLine('lineChart',d);drawBars('barChart',d,totals);
+ document.getElementById('brandDetailTable').innerHTML=Object.keys(sales).map(n=>{let v=sales[n],max=Math.max(...v),idx=v.indexOf(max),sum=v.reduce((a,b)=>a+b,0);return `<tr><td><span class="brand-cell"><i class="dot" style="background:${colors[n]}"></i>${n}</span></td><td>${sum.toLocaleString('en-GB')}</td><td>${months[idx]} 2026</td><td>${max.toLocaleString('en-GB')}</td></tr>`}).join('');
+}
+function canvasSetup(id){const c=document.getElementById(id),r=c.getBoundingClientRect(),ratio=window.devicePixelRatio||1;c.width=Math.max(300,r.width)*ratio;c.height=Math.max(180,r.height)*ratio;const x=c.getContext('2d');x.scale(ratio,ratio);return {x,w:Math.max(300,r.width),h:Math.max(180,r.height)}}
+function drawLine(id,d){
+ const {x,w,h}=canvasSetup(id),L=40,R=12,T=12,B=28,pw=w-L-R,ph=h-T-B;
+ x.clearRect(0,0,w,h);let max=Math.ceil(Math.max(...d.names.flatMap(n=>d.vals[n]),1)/200)*200;
+ x.font='10px system-ui';x.fillStyle='#8b95a8';x.strokeStyle='#edf0f6';x.lineWidth=1;
+ for(let i=0;i<=4;i++){let y=T+ph*i/4;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.textAlign='right';x.fillText(Math.round(max*(1-i/4)).toLocaleString(),L-7,y+3)}
+ d.months.forEach((m,i)=>{let xx=L+(d.months.length===1?pw/2:pw*i/(d.months.length-1));x.textAlign='center';x.fillText(m,xx,h-8)});
+ d.names.forEach(n=>{x.beginPath();d.vals[n].forEach((v,i)=>{let xx=L+(d.vals[n].length===1?pw/2:pw*i/(d.vals[n].length-1)),yy=T+ph-(v/max)*ph;i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.strokeStyle=colors[n];x.lineWidth=2.5;x.lineJoin='round';x.stroke();d.vals[n].forEach((v,i)=>{let xx=L+(d.vals[n].length===1?pw/2:pw*i/(d.vals[n].length-1)),yy=T+ph-(v/max)*ph;x.beginPath();x.arc(xx,yy,3,0,Math.PI*2);x.fillStyle=colors[n];x.fill()})});
+}
+function drawBars(id,d,totals){
+ const {x,w,h}=canvasSetup(id),L=45,R=12,T=14,B=38,pw=w-L-R,ph=h-T-B,entries=d.names.map(n=>[n,totals[n]]),max=Math.max(...entries.map(a=>a[1]),1)*1.12;
+ x.clearRect(0,0,w,h);x.font='10px system-ui';x.fillStyle='#8b95a8';x.strokeStyle='#edf0f6';
+ for(let i=0;i<=4;i++){let y=T+ph*i/4;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.textAlign='right';x.fillText(Math.round(max*(1-i/4)).toLocaleString(),L-6,y+3)}
+ let step=pw/Math.max(entries.length,1),bw=Math.min(55,step*.52);
+ entries.forEach(([n,v],i)=>{let xx=L+step*i+(step-bw)/2,hh=v/max*ph,yy=T+ph-hh;x.fillStyle=colors[n];x.beginPath();x.roundRect(xx,yy,bw,hh,5);x.fill();x.fillStyle='#657189';x.textAlign='center';x.fillText(n,xx+bw/2,h-14);x.fillStyle='#35415a';x.font='9px system-ui';x.fillText((v/1000).toFixed(1)+'m',xx+bw/2,yy-6);x.font='10px system-ui'});
+}
+function showDashTab(tab,el){activeTab=tab;['overview','brands','forecast'].forEach(t=>document.getElementById(t+'Tab').classList.toggle('hidden',t!==tab));document.querySelectorAll('.side-link').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');document.getElementById('dashTitle').textContent=tab==='overview'?'Dashboard overview':tab==='brands'?'Brand analysis':'Forecasting workflow';}
+function exportCSV(){const d=selectedData(),rows=[['Month',...d.names]];d.months.forEach((m,i)=>rows.push([m+' 2026',...d.names.map(n=>d.vals[n][i])]));const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.href=url;a.download='salespilot_sample_sales_2026.csv';a.click();URL.revokeObjectURL(url);}
+document.getElementById('brandFilter').addEventListener('change',renderDashboard);
+document.getElementById('periodFilter').addEventListener('change',renderDashboard);
+document.getElementById('signupForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,p=f.password.value,msg=document.getElementById('signupMessage');if(p!==f.confirmPassword.value){msg.style.color='#c34d4d';msg.textContent='The passwords do not match. Please check and try again.';return;}msg.style.color='#138360';msg.textContent='Demo form validated successfully. No account was created and no information was sent to a server.';});
+window.addEventListener('resize',()=>{if(!document.getElementById('dashboardPage').classList.contains('hidden'))renderDashboard()});
+renderDashboard();
+</script>
+</body>
+</html>
